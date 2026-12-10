@@ -1,0 +1,147 @@
+.sidebar {
+    position: fixed;
+    top: 24px;
+    bottom: 24px;
+    left: 24px;
+    z-index: 100;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+
+    width: 76px;
+    padding: 20px 12px;
+
+    color: #e5fff1;
+    background: linear-gradient(160deg,
+            rgba(15, 85, 65, 0.94),
+            rgba(4, 26, 21, 0.96));
+
+    border: 1px solid rgba(74, 219, 159, 0.3);
+    border-radius: 24px;
+
+    backdrop-filter: blur(18px);
+    box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+    transition:
+        width 0.3s ease,
+        align-items 0.3s ease;
+}
+
+.sidebar.expandido {
+    width: 230px;
+    align-items: stretch;
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    min-height: 42px;
+    color: #35de9e;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.sidebar-logo svg {
+    flex-shrink: 0;
+}
+
+.sidebar.expandido .sidebar-logo {
+    justify-content: flex-start;
+    padding-left: 12px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+}
+
+.sidebar-enlace,
+.sidebar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    min-height: 48px;
+    padding: 12px;
+
+    color: #bde8d6;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 14px;
+
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.sidebar-enlace svg,
+.sidebar-toggle svg {
+    flex-shrink: 0;
+}
+
+.sidebar.expandido .sidebar-enlace,
+.sidebar.expandido .sidebar-toggle {
+    justify-content: flex-start;
+}
+
+.sidebar-enlace:hover,
+.sidebar-toggle:hover {
+    color: #ffffff;
+    background: rgba(53, 222, 158, 0.13);
+}
+
+.sidebar-enlace.activo {
+    color: #06392b;
+    background: #e5fff1;
+    box-shadow: 0 0 18px rgba(53, 222, 158, 0.23);
+}
+
+.sidebar-toggle {
+    width: 100%;
+    font: inherit;
+}
+
+.sidebar-enlace:focus-visible,
+.sidebar-toggle:focus-visible {
+    outline: 2px solid #35de9e;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .sidebar {
+        top: 12px;
+        bottom: 12px;
+        left: 12px;
+        width: 64px;
+        padding: 16px 8px;
+    }
+
+    .sidebar.expandido {
+        width: min(230px, calc(100vw - 24px));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar {
+        transition: none;
+    }
+
+    .sidebar-enlace,
+    .sidebar-toggle {
+        transition: none;
+    }
+}
