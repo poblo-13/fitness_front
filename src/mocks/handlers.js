@@ -3,11 +3,11 @@ import { http, HttpResponse } from 'msw/http'
 import { graphql } from 'msw/graphql'
 import { entrenamientos } from './entrenamientos'
 
-const apiGraphQL = graphql.link('/graphql')
+const apiGraphQL = graphql.link('*/graphql')
 
 export const handlers = [
     // API REST: listado de entrenamientos
-    http.get('/api/entrenamientos', () => {
+    http.get('*/api/entrenamientos', () => {
         const listado = entrenamientos.map((entrenamiento) => ({
             id: entrenamiento.id,
             titulo: entrenamiento.titulo,

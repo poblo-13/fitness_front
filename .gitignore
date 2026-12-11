@@ -37,3 +37,6 @@ coverage/
 cypress/screenshots/
 cypress/videos/
 cypress/downloads/
+
+# Archivos locales de herramientas de modernización
+.github/modernize/

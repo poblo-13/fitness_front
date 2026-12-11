@@ -590,3 +590,14 @@
   line-height: 1.6;
   color: #D2E8E3;
 }
+
+/* Espacio para la navegación inferior */
+
+@media (max-width: 600px) {
+
+  .app-layout,
+  .app-layout:has(.sidebar.expandido) {
+    padding-left: 0;
+    padding-bottom: calc(100px + env(safe-area-inset-bottom));
+  }
+}

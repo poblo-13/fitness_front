@@ -1,5 +1,8 @@
 
-const API_ENTRENAMIENTOS = '/api/entrenamientos'
+const API_ENTRENAMIENTOS = new URL(
+    'api/entrenamientos',
+    document.baseURI
+).pathname
 
 export async function obtenerEntrenamientos() {
     const respuesta = await fetch(API_ENTRENAMIENTOS)
