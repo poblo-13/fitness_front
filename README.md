@@ -1,30 +1,42 @@
 
 # FIT TRACK
 
-FIT TRACK es una aplicación web desarrollada con React y Vite para consultar rutinas de entrenamiento, revisar sus ejercicios y registrar el progreso de actividad física.
+Aplicación web desarrollada con React y Vite para consultar rutinas de entrenamiento, conocer sus ejercicios y registrar el progreso de actividad física.
 
-Proyecto académico de la asignatura Desarrollo Frontend II.
+**Asignatura:** Desarrollo Frontend II (PFY2202)  
+**Evaluación:** Sumativa, Semana 8
+
+## Enlaces del proyecto
+
+- Aplicación: https://poblo-13.github.io/fitness_front/
+- Repositorio: https://github.com/poblo-13/fitness_front
 
 ## Funcionalidades
 
-- Visualización de entrenamientos por categoría y duración.
-- Consulta de detalles y ejercicios de cada entrenamiento.
-- Descripciones breves para comprender cómo realizar los ejercicios.
+- Listado de entrenamientos con título, categoría y duración.
+- Consulta de detalles mediante GraphQL.
+- Ejercicios con series, repeticiones y descripciones claras.
 - Registro de entrenamientos completados.
-- Seguimiento de minutos y calorías estimadas.
-- Historial de entrenamientos con persistencia local.
-- Navegación mediante menú lateral.
+- Confirmación antes de registrar una actividad.
+- Estadísticas de entrenamientos, minutos y calorías estimadas.
+- Historial de actividades con persistencia local.
+- Interfaz responsive para computadores, tablets y celulares.
+- Navegación mediante menú lateral o inferior.
 
 ## Tecnologías utilizadas
 
-- React y Vite
-- JavaScript y CSS
-- Apollo Client y GraphQL
-- REST API simulada
-- Mock Service Worker (MSW)
-- Jest y React Testing Library
-- Cypress
-- Oxlint
+| Tecnología | Uso |
+|---|---|
+| React | Construcción de componentes |
+| Vite | Desarrollo y compilación |
+| JavaScript y CSS | Lógica y estilos |
+| Apollo Client y GraphQL | Consulta de detalles |
+| API REST mock | Listado de entrenamientos |
+| MSW | Simulación de servicios |
+| Jest | Pruebas automatizadas |
+| React Testing Library | Pruebas de componentes |
+| Cypress | Pruebas End-to-End |
+| Oxlint | Análisis estático |
 
 ## Requisitos
 
@@ -37,21 +49,16 @@ Clonar el repositorio:
 
 ```bash
 git clone https://github.com/poblo-13/fitness_front.git
-```
-
-Entrar al directorio:
-
-```bash
 cd fitness_front
 ```
 
-Instalar las dependencias:
+Instalar dependencias:
 
 ```bash
-npm install
+npm ci
 ```
 
-## Ejecución
+## Ejecución local
 
 Iniciar el servidor de desarrollo:
 
@@ -59,30 +66,33 @@ Iniciar el servidor de desarrollo:
 npm run dev
 ```
 
-Abrir la dirección indicada por Vite, normalmente:
-
-http://localhost:5173
+Abrir http://localhost:5173
 
 ## Servicios simulados
 
-FIT TRACK utiliza MSW para simular dos servicios:
+FIT TRACK utiliza Mock Service Worker (MSW) para simular las comunicaciones con el backend.
 
-- REST: obtiene el listado general de entrenamientos.
-- GraphQL: obtiene los detalles de cada entrenamiento, incluidos los ejercicios y sus descripciones.
+**REST:** entrega el listado general de entrenamientos con sus identificadores, títulos, categorías y duraciones.
 
-Los servicios simulados se utilizan durante el desarrollo, por lo que no se necesita configurar un backend externo.
+**GraphQL:** entrega los detalles de una rutina, incluidos ejercicios, series, repeticiones, descripciones y calorías estimadas.
 
-## Persistencia
+Los datos simulados se encuentran en `src/mocks/entrenamientos.js`.
 
-El historial de entrenamientos completados se almacena mediante localStorage.
+No se requiere instalar una base de datos ni ejecutar un backend externo.
 
-Esto permite conservar el progreso al recargar la página.
+## Persistencia de datos
+
+Los entrenamientos completados se registran mediante React Context y se almacenan en `localStorage`.
+
+La información permanece disponible después de recargar la página.
 
 ## Pruebas automatizadas
 
+El proyecto utiliza pruebas unitarias, de componentes, de integración y End-to-End.
+
 ### Jest y React Testing Library
 
-Ejecutar las pruebas:
+Ejecutar todas las pruebas:
 
 ```bash
 npm test
@@ -94,7 +104,51 @@ Generar el reporte de cobertura:
 npm run test:coverage
 ```
 
-### Cypress
+Se utiliza React Testing Library para comprobar el comportamiento visible de los componentes y sus interacciones.
+
+### Organización de las pruebas
+
+| Archivo de prueba | Casos | Funcionalidad evaluada |
+|---|---:|---|
+| App.test.jsx | 3 | Composición y secciones principales |
+| Sidebar.test.jsx | 5 | Navegación, sección activa y expansión del menú |
+| ListaEntrenamientos.test.jsx | 6 | Listado, carga, errores y selección |
+| DetalleEntrenamiento.test.jsx | 7 | GraphQL, ejercicios, errores y registro |
+| MiProgreso.test.jsx | 2 | Estadísticas e historial |
+| ProgresoContext.test.jsx | 3 | Registro y recuperación de datos locales |
+| entrenamientosApi.test.js | 5 | REST, errores y validación de respuestas |
+| client.test.js | 3 | Configuración de Apollo Client |
+| integracion.test.js | 5 | Integración REST y GraphQL con MSW |
+| **Total** | **39** | **9 suites de pruebas** |
+
+### Estrategia de pruebas
+
+Las pruebas comprueban tanto el funcionamiento normal como situaciones excepcionales.
+
+Se utilizan respuestas simuladas para aislar componentes y servicios.
+
+La integración con MSW comprueba solicitudes REST y GraphQL, incluyendo errores HTTP 500, respuestas vacías y fallos de conexión.
+
+Las pruebas de componentes también verifican estados de carga, mensajes de error, confirmación y cancelación del registro de entrenamientos.
+
+### Cobertura del código
+
+Resultados de la última medición registrada:
+
+| Métrica | Cobertura |
+|---|---:|
+| Sentencias (Stmts) | 96 % |
+| Funciones (Funcs) | 100 % |
+| Líneas (Lines) | 97,89 % |
+| Ramificaciones (Branch) | 84,09 % |
+
+La configuración de Jest establece un umbral mínimo global de 90 % para sentencias, funciones y líneas.
+
+Las métricas corresponden a los archivos incluidos en `collectCoverageFrom` dentro de `jest.config.cjs`. Se excluyen el punto de entrada, los archivos de mocks y los archivos de pruebas.
+
+El reporte HTML se genera en la carpeta `coverage`.
+
+### Cypress: pruebas End-to-End
 
 Con el servidor de desarrollo funcionando, ejecutar:
 
@@ -102,42 +156,59 @@ Con el servidor de desarrollo funcionando, ejecutar:
 npm run test:e2e -- --browser chrome
 ```
 
-También se puede abrir la interfaz interactiva:
+Para abrir la interfaz de Cypress:
 
 ```bash
 npm run cypress:open
 ```
 
-Las pruebas E2E verifican el listado de entrenamientos, la consulta de detalles, el registro de una rutina y la persistencia del progreso.
+Las cuatro pruebas E2E se encuentran en:
 
-## Resultados de las pruebas
+`cypress/e2e/entrenamientos.cy.js`
 
-Última verificación:
+| Prueba | Flujo verificado |
+|---|---|
+| 1 | Visualización de entrenamientos mediante REST |
+| 2 | Consulta y cierre de detalles mediante GraphQL |
+| 3 | Registro de una rutina y actualización del progreso |
+| 4 | Persistencia de datos después de recargar la página |
 
-- 39 pruebas aprobadas con Jest y MSW.
-- 4 pruebas E2E aprobadas con Cypress.
-- 96 % de cobertura de sentencias.
-- 100 % de cobertura de funciones.
-- 97,89 % de cobertura de líneas.
+Estas pruebas simulan acciones reales del usuario en el navegador.
 
-Los porcentajes corresponden a los archivos incluidos en la configuración de cobertura de Jest.
+### Resultados de ejecución
+
+En las verificaciones registradas se obtuvieron:
+
+- 39 pruebas de Jest y MSW aprobadas.
+- 4 pruebas E2E de Cypress aprobadas.
+- 0 errores y 0 advertencias de Oxlint.
+- Compilación de producción exitosa.
 
 ## Validación del proyecto
 
-Comprobar el código:
+Ejecutar el análisis estático:
 
 ```bash
 npm run lint
 ```
 
-Generar la versión de producción:
+Generar la compilación de producción:
 
 ```bash
 npm run build
 ```
 
+La carpeta `dist` contiene los archivos compilados.
+
+## Publicación
+
+FIT TRACK se encuentra publicado mediante GitHub Pages.
+
+El archivo `.github/workflows/deploy.yml` configura GitHub Actions para instalar las dependencias, compilar la aplicación y publicar su contenido.
+
 ## Consideraciones
 
-La aplicación utiliza datos simulados y no necesita conexión con una base de datos externa.
-
-Las calorías son valores estimados de demostración y no cálculos personalizados.
+- El proyecto utiliza información simulada.
+- Las calorías son valores estimados de demostración.
+- Los datos de progreso se almacenan localmente en el navegador.
+- Las pruebas de Cypress requieren que el servidor de desarrollo esté ejecutándose.
