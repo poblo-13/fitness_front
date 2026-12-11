@@ -28,3 +28,12 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Cobertura de Jest
+coverage/
+.nyc_output/
+
+# Resultados generados por Cypress
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/

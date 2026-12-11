@@ -246,3 +246,347 @@
     transform: none;
   }
 }
+
+
+/* =========================================
+   BOTONES DE ENTRENAMIENTO
+========================================= */
+
+.tarjeta-entrenamiento button {
+  width: 100%;
+  margin-top: 16px;
+  padding: 10px 16px;
+  border: 1px solid rgba(87, 214, 157, 0.45);
+  border-radius: 10px;
+  background: #176e50;
+  color: #e5fff1;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.tarjeta-entrenamiento button:hover {
+  background: #208b64;
+}
+
+/* =========================================
+   DETALLES COMPACTOS
+========================================= */
+
+.detalle-entrenamiento {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: 20px 24px;
+  border: 1px solid rgba(87, 214, 157, 0.3);
+  border-radius: 18px;
+  background: linear-gradient(135deg,
+      rgba(14, 76, 55, 0.92),
+      rgba(5, 39, 30, 0.95));
+}
+
+.detalle-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.detalle-categoria {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(87, 214, 157, 0.15);
+  color: #9aefc5;
+  font-size: 0.8rem;
+}
+
+.detalle-encabezado h3 {
+  margin: 10px 0;
+  color: #e5fff1;
+  font-size: 1.4rem;
+}
+
+.detalle-informacion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: #b8decc;
+  font-size: 0.9rem;
+}
+
+.detalle-cerrar {
+  padding: 9px 14px;
+  border: 1px solid rgba(87, 214, 157, 0.4);
+  border-radius: 9px;
+  background: transparent;
+  color: #e5fff1;
+  cursor: pointer;
+}
+
+.detalle-cerrar:hover {
+  background: rgba(87, 214, 157, 0.15);
+}
+
+.detalle-subtitulo {
+  margin: 20px 0 12px;
+  font-size: 1rem;
+  color: #e5fff1;
+}
+
+.detalle-ejercicios {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.detalle-ejercicio {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid rgba(87, 214, 157, 0.15);
+  border-radius: 12px;
+  background: rgba(22, 93, 68, 0.5);
+}
+
+.detalle-ejercicio strong {
+  color: #e5fff1;
+  font-size: 0.95rem;
+}
+
+.detalle-ejercicio span {
+  color: #b8decc;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 700px) {
+  .detalle-encabezado {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .detalle-ejercicios {
+    grid-template-columns: 1fr;
+  }
+
+  .detalle-entrenamiento {
+    padding: 18px;
+  }
+}
+
+/* =========================================
+   REGISTRO DE ENTRENAMIENTOS
+========================================= */
+
+.detalle-registrar {
+  display: block;
+  margin: 20px 0 0 auto;
+  padding: 11px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #208b64;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.detalle-registrar:hover:not(:disabled) {
+  background: #2ca777;
+}
+
+.detalle-registrar:disabled {
+  background: rgba(87, 214, 157, 0.2);
+  color: #a4e8c5;
+  cursor: default;
+}
+
+@media (max-width: 600px) {
+  .detalle-registrar {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   MI PROGRESO
+========================================= */
+
+.seccion-progreso {
+  margin-top: 20px;
+  padding: 26px 32px;
+  border: 1px solid rgba(87, 214, 157, 0.18);
+  border-radius: 22px;
+  background: rgba(12, 68, 50, 0.38);
+  backdrop-filter: blur(18px);
+}
+
+.progreso-encabezado h2 {
+  margin: 0 0 12px;
+  color: #e5fff1;
+  font-size: 1.8rem;
+}
+
+.progreso-encabezado p {
+  margin: 0;
+  color: #b8decc;
+  line-height: 1.6;
+}
+
+/* Tarjetas de estadísticas */
+
+.progreso-estadisticas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.progreso-estadistica {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  border: 1px solid rgba(87, 214, 157, 0.25);
+  border-radius: 16px;
+  background: linear-gradient(145deg,
+      rgba(22, 93, 68, 0.75),
+      rgba(5, 42, 32, 0.85));
+}
+
+.progreso-estadistica span {
+  color: #b8decc;
+  font-size: 0.95rem;
+}
+
+.progreso-estadistica strong {
+  color: #e5fff1;
+  font-size: 2rem;
+}
+
+/* Historial */
+
+.progreso-historial {
+  margin-top: 28px;
+}
+
+.progreso-historial h3 {
+  margin: 0 0 16px;
+  color: #e5fff1;
+  font-size: 1.3rem;
+}
+
+.progreso-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.progreso-registro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 1px solid rgba(87, 214, 157, 0.2);
+  border-radius: 12px;
+  background: rgba(22, 93, 68, 0.5);
+}
+
+.progreso-registro-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.progreso-registro-info strong {
+  color: #e5fff1;
+}
+
+.progreso-registro-info time {
+  color: #b8decc;
+  font-size: 0.85rem;
+}
+
+.progreso-registro-datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: #a4e8c5;
+  font-size: 0.9rem;
+}
+
+.progreso-vacio {
+  color: #b8decc;
+  line-height: 1.6;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .seccion-progreso {
+    padding: 20px;
+  }
+
+  .progreso-estadisticas {
+    grid-template-columns: 1fr;
+  }
+
+  .progreso-registro {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Confirmación de entrenamiento */
+
+.detalle-confirmacion {
+  margin-top: 20px;
+  text-align: right;
+}
+
+.detalle-confirmacion p {
+  margin: 0 0 12px;
+  color: #e5fff1;
+  font-weight: 600;
+}
+
+.detalle-confirmacion-acciones {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.detalle-confirmacion-acciones .detalle-registrar {
+  margin: 0;
+}
+
+.detalle-cancelar {
+  padding: 11px 18px;
+  border: 1px solid rgba(87, 214, 157, 0.4);
+  border-radius: 10px;
+  background: transparent;
+  color: #e5fff1;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.detalle-cancelar:hover {
+  background: rgba(87, 214, 157, 0.15);
+}
+
+.descripcion-ejercicio {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #D2E8E3;
+}

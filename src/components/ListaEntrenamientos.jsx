@@ -59,15 +59,26 @@ function ListaEntrenamientos() {
 
                     <button
                         type="button"
-                        onClick={() => setEntrenamientoSeleccionado(entrenamiento.id)}
+                        onClick={() =>
+                            setEntrenamientoSeleccionado((actual) =>
+                                actual === entrenamiento.id
+                                    ? null
+                                    : entrenamiento.id
+                            )
+                        }
                     >
-                        Ver detalles
+                        {entrenamientoSeleccionado === entrenamiento.id
+                            ? 'Cerrar detalles'
+                            : 'Ver detalles'}
                     </button>
                 </article>
             ))}
 
             {entrenamientoSeleccionado && (
-                <DetalleEntrenamiento id={entrenamientoSeleccionado} />
+                <DetalleEntrenamiento
+                    key={entrenamientoSeleccionado}
+                    id={entrenamientoSeleccionado}
+                />
             )}
         </div>
     )

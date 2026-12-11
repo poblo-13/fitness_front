@@ -1,4 +1,6 @@
+
 import ListaEntrenamientos from './components/ListaEntrenamientos'
+import MiProgreso from './components/MiProgreso'
 import Sidebar from './components/Sidebar'
 import './App.css'
 
@@ -14,7 +16,6 @@ function App() {
             Organiza y consulta tus entrenamientos en un solo lugar.
           </p>
         </header>
-
 
         <section
           id="entrenamientos"
@@ -32,6 +33,7 @@ function App() {
           <ListaEntrenamientos />
         </section>
 
+        <MiProgreso />
       </main>
     </div>
   )
